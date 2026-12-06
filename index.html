@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLANORA - Student Academic Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HALAMAN LOGIN DAN REGISTER -->
+    <main class="auth-container">
+
+        <section class="brand-section">
+            <h1>PLANORA</h1>
+            <p>Your Smart Academic Planner</p>
+            <span>Organize your study life with ease.</span>
+        </section>
+
+        <section class="form-section">
+
+            <div id="loginSection">
+                <h2>Welcome Back!</h2>
+                <p>Login untuk melanjutkan aktivitas akademikmu.</p>
+
+                <form id="loginForm">
+                    <label>Username</label>
+                    <input type="text" id="loginUsername"
+                        placeholder="Masukkan username" required>
+
+                    <label>PIN</label>
+                    <input type="password" id="loginPin"
+                        placeholder="Masukkan PIN 6 digit"
+                        maxlength="6" inputmode="numeric" required>
+
+                    <button type="submit">Login</button>
+                </form>
+
+                <p class="switch-text">
+                    Belum punya akun?
+                    <a href="#" id="showRegister">Create Account</a>
+                </p>
+
+                <p id="loginMessage" class="message"></p>
+            </div>
+
+            <div id="registerSection" hidden>
+                <h2>Create Account</h2>
+                <p>Buat akun PLANORA untuk memulai.</p>
+
+                <form id="registerForm">
+                    <label>Nama Lengkap</label>
+                    <input type="text" id="registerName"
+                        placeholder="Masukkan nama lengkap" required>
+
+                    <label>Username</label>
+                    <input type="text" id="registerUsername"
+                        placeholder="Buat username" required>
+
+                    <label>PIN</label>
+                    <input type="password" id="registerPin"
+                        placeholder="Buat PIN 6 digit"
+                        maxlength="6" inputmode="numeric" required>
+
+                    <label>Konfirmasi PIN</label>
+                    <input type="password" id="confirmPin"
+                        placeholder="Ulangi PIN"
+                        maxlength="6" inputmode="numeric" required>
+
+                    <button type="submit">Create Account</button>
+                </form>
+
+                <p class="switch-text">
+                    Sudah punya akun?
+                    <a href="#" id="showLogin">Login</a>
+                </p>
+
+                <p id="registerMessage" class="message"></p>
+            </div>
+
+        </section>
+    </main>
+
+
+    <!-- HALAMAN DASHBOARD -->
+    <section id="dashboard" hidden>
+
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <h2>PLANORA</h2>
+                <p>Academic Planner</p>
+            </div>
+
+            <nav class="sidebar-menu">
+                <button class="menu-item active" data-page="dashboardHome">🏠 Dashboard</button>
+                <button class="menu-item" data-page="schedulePage">📅 Jadwal Kuliah</button>
+                <button class="menu-item" data-page="tasksPage">📝 Manajemen Tugas</button>
+                <button class="menu-item" data-page="kanbanPage">📋 Kanban Board</button>
+                <button class="menu-item" data-page="calendarPage">🗓️ Kalender Akademik</button>
+                <button class="menu-item" data-page="pomodoroPage">⏱️ Pomodoro Timer</button>
+                <button class="menu-item" data-page="analyticsPage">📊 Analytics</button>
+            </nav>
+
+            <button id="logoutButton" class="logout-button">
+                Logout
+            </button>
+
+        </aside>
+
+        <main class="main-content">
+
+            <section id="dashboardHome" class="page-content">
+                <h1 id="welcomeName">Halo!</h1>
+                <p>Selamat datang di ruang akademikmu.</p>
+
+                <div class="dashboard-cards">
+
+                    <div class="dashboard-card">
+                        <h3>Total Tugas</h3>
+                        <h2 id="totalTasks">0</h2>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <h3>Tugas Selesai</h3>
+                        <h2 id="completedTasks">0</h2>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <h3>Tugas Belum Selesai</h3>
+                        <h2 id="pendingTasks">0</h2>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <h3>Jadwal Kuliah</h3>
+                        <h2 id="totalSchedules">0</h2>
+                    </div>
+
+                </div>
+
+                <div class="welcome-card">
+                    <h2>Welcome to PLANORA!</h2>
+                    <p>
+                        Atur jadwal kuliah, kelola tugas,
+                        dan tingkatkan produktivitas belajarmu.
+                    </p>
+                </div>
+            </section>
+
+            
+<section id="schedulePage" class="page-content" hidden>
+
+    <h1>Jadwal Kuliah</h1>
+    <p>Kelola jadwal perkuliahanmu di sini.</p>
+
+    <div class="schedule-form-card">
+
+        <h2>Tambah Jadwal Baru</h2>
+
+        <form id="scheduleForm">
+
+            <label>Nama Mata Kuliah</label>
+            <input type="text" id="courseName"
+                placeholder="Contoh: Interaksi Manusia dan Komputer"
+                required>
+
+            <label>Hari</label>
+            <select id="courseDay" required>
+                <option value="">Pilih Hari</option>
+                <option>Senin</option>
+                <option>Selasa</option>
+                <option>Rabu</option>
+                <option>Kamis</option>
+                <option>Jumat</option>
+                <option>Sabtu</option>
+            </select>
+
+            <label>Jam Mulai</label>
+            <input type="time" id="startTime" required>
+
+            <label>Jam Selesai</label>
+            <input type="time" id="endTime" required>
+
+            <label>Ruangan</label>
+            <input type="text" id="courseRoom"
+                placeholder="Contoh: Fasilkom"
+                required>
+
+            <button type="submit">Simpan Jadwal</button>
+
+        </form>
+
+    </div>
+
+    <div class="schedule-list-card">
+        <h2>Daftar Jadwal Kuliah</h2>
+        <div id="scheduleList">
+            <p>Belum ada jadwal kuliah.</p>
+        </div>
+    </div>
+
+</section>
+
+
+            <section id="tasksPage" class="page-content">
+
+    <h1>Manajemen Tugas</h1>
+    <p>Catat dan kelola semua tugas kuliahmu.</p>
+
+    <div class="schedule-form-card">
+
+        <h2>Tambah Tugas Baru</h2>
+
+        <form id="taskForm">
+
+            <label>Nama Tugas</label>
+            <input
+                type="text"
+                id="taskName"
+                placeholder="Masukkan nama tugas"
+                required
+            >
+
+            <label>Mata Kuliah</label>
+            <input
+                type="text"
+                id="taskCourse"
+                placeholder="Contoh: Interaksi Manusia dan Komputer"
+                required
+            >
+
+            <label>Deadline</label>
+            <input
+                type="date"
+                id="taskDeadline"
+                required
+            >
+
+            <label>Prioritas</label>
+            <select id="taskPriority">
+                <option value="Rendah">Rendah</option>
+                <option value="Sedang">Sedang</option>
+                <option value="Tinggi">Tinggi</option>
+            </select>
+
+            <label>Status Tugas</label>
+            <select id="taskStatus">
+                <option value="Belum Dikerjakan">Belum Dikerjakan</option>
+                <option value="Sedang Dikerjakan">Sedang Dikerjakan</option>
+                <option value="Selesai">Selesai</option>
+            </select>
+
+            <button type="submit">Simpan Tugas</button>
+
+        </form>
+
+    </div>
+
+    <div class="schedule-list-card">
+        <h2>Daftar Tugas Kuliah</h2>
+
+        <div id="taskList">
+            <p>Belum ada tugas.</p>
+        </div>
+    </div>
+
+</section>
+<section id="kanbanPage" class="page-content" hidden>
+    <h1>Kanban Board</h1>
+    <p>Pantau proses pengerjaan tugasmu.</p>
+
+    <div class="kanban-container">
+
+        <div class="kanban-column">
+            <h3>Belum Dikerjakan (<span id="countTodo">0</span>)</h3>
+            <div id="kanbanTodo" class="kanban-list"></div>
+        </div>
+
+        <div class="kanban-column">
+           <h3>Sedang Dikerjakan (<span id="countProgress">0</span>)</h3>
+            <div id="kanbanProgress" class="kanban-list"></div>
+        </div>
+
+        <div class="kanban-column">
+           <h3>Selesai (<span id="countDone">0</span>)</h3>
+            <div id="kanbanDone" class="kanban-list"></div>
+        </div>
+
+    </div>
+ 
+</section>
+
+      <section id="calendarPage" class="page-content" hidden>
+    <h1>Kalender Akademik</h1>
+    <p>Lihat agenda dan deadline perkuliahanmu.</p>
+
+    <div class="calendar-container">
+        <div class="calendar-header">
+            <button id="prevMonth">❮</button>
+            <h2 id="calendarMonth"></h2>
+            <button id="nextMonth">❯</button>
+        </div>
+
+        <div class="calendar-grid" id="calendarGrid"></div>
+    </div>
+    <div id="calendarDeadlineDetails" class="calendar-deadline-details">
+    <h3>Detail Deadline</h3>
+    <p>Klik tanggal yang memiliki deadline untuk melihat tugas.</p>
+</div>
+</section>
+
+           
+<section id="pomodoroPage" class="page-content" hidden>
+    <h1>Pomodoro Timer</h1>
+    <p>Atur waktu belajar dan istirahatmu agar lebih produktif.</p>
+
+    <div class="pomodoro-container">
+        <h2 id="pomodoroMode">Waktu Fokus</h2>
+
+        <div class="pomodoro-timer" id="pomodoroDisplay">
+            25:00
+        </div>
+
+        <div class="pomodoro-buttons">
+            <button id="startPomodoro">Mulai</button>
+            <button id="pausePomodoro">Jeda</button>
+            <button id="resetPomodoro">Reset</button>
+        </div>
+
+        <p id="pomodoroMessage">Siap untuk mulai belajar?</p>
+    </div>
+</section>
+
+
+      <section id="analyticsPage" class="page-content" hidden>
+    <h1>Analytics</h1>
+    <p>Lihat perkembangan produktivitas belajarmu.</p>
+
+    <div class="analytics-container">
+        <div class="analytics-card">
+            <h3>Total Tugas</h3>
+            <h2 id="analyticsTotal">0</h2>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Tugas Selesai</h3>
+            <h2 id="analyticsDone">0</h2>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Tugas Belum Selesai</h3>
+            <h2 id="analyticsPending">0</h2>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Persentase Penyelesaian</h3>
+            <h2 id="analyticsProgress">0%</h2>
+        </div>
+    </div>
+</section>
+
+        </main>
+    </section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

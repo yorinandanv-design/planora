@@ -335,6 +335,25 @@ function displayTasks() {
         taskList.appendChild(item);
     });
 }
+// Mengedit tugas
+function editTask(index) {
+    const task = tasks[index];
+
+    document.getElementById("taskName").value = task.name;
+    document.getElementById("taskCourse").value = task.course;
+    document.getElementById("taskDeadline").value = task.deadline;
+    document.getElementById("taskPriority").value = task.priority;
+    document.getElementById("taskStatus").value = task.status;
+
+    editingTaskIndex = index;
+
+    document.querySelector("#taskForm button").textContent = "Perbarui Tugas";
+
+    taskForm.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
 // MENAMPILKAN TUGAS DI KANBAN BOARD
 function displayKanban() {
     document.getElementById("kanbanTodo").innerHTML = "";

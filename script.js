@@ -33,83 +33,80 @@ function getAccounts() {
 }
 
 // PROSES REGISTRASI
-document.getElementById("registerForm").addEventListener("submit", function(event) {
+// PROSES REGISTRASI DENGAN SUPABASE
+document.getElementById("registerForm").addEventListener("submit", async function(event) {
     event.preventDefault();
 
     const name = document.getElementById("registerName").value.trim();
-    const username = document.getElementById("registerUsername").value.trim();
-    const pin = document.getElementById("registerPin").value;
-    const confirmPin = document.getElementById("confirmPin").value;
+    const email = document.getElementById("registerEmail").value.trim();
+    const password = document.getElementById("registerPassword").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
 
     const message = document.getElementById("registerMessage");
-    const accounts = getAccounts();
 
-    if (!/^\d{6}$/.test(pin)) {
-        message.textContent = "PIN harus terdiri dari 6 angka!";
+    if (password.length < 6) {
+        message.textContent = "Password minimal 6 karakter!";
         message.style.color = "red";
         return;
     }
 
-    if (pin !== confirmPin) {
-        message.textContent = "Konfirmasi PIN tidak cocok!";
+    if (password !== confirmPassword) {
+        message.textContent = "Konfirmasi password tidak cocok!";
         message.style.color = "red";
         return;
     }
 
-    const existingUser = accounts.find(
-        account => account.username.toLowerCase() === username.toLowerCase()
-    );
-
-    if (existingUser) {
-        message.textContent = "Username sudah digunakan!";
-        message.style.color = "red";
-        return;
-    }
-
-    accounts.push({
-        name: name,
-        username: username,
-        pin: pin
+    const { data, error } = await supabaseClient.auth.signUp({
+        email: email,
+        password: password,
+        options: {
+            data: {
+                full_name: name
+            }
+        }
     });
 
-    localStorage.setItem("planoraAccounts", JSON.stringify(accounts));
+    if (error) {
+        message.textContent = error.message;
+        message.style.color = "red";
+        return;
+    }
 
-    message.textContent = "Registrasi berhasil! Silakan login.";
+    message.textContent = "Registrasi berhasil! Silakan periksa email untuk verifikasi.";
     message.style.color = "green";
 
     document.getElementById("registerForm").reset();
 });
 
-// PROSES LOGIN
-document.getElementById("loginForm").addEventListener("submit", function(event) {
+// PROSES LOGIN DENGAN SUPABASE
+document.getElementById("loginForm").addEventListener("submit", async function(event) {
     event.preventDefault();
 
-    const username = document.getElementById("loginUsername").value.trim();
-    const pin = document.getElementById("loginPin").value;
-
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
     const message = document.getElementById("loginMessage");
-    const accounts = getAccounts();
 
-    const account = accounts.find(
-        user =>
-            user.username.toLowerCase() === username.toLowerCase() &&
-            user.pin === pin
-    );
- 
-if (account) {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email: email,
+        password: password
+    });
+
+    if (error) {
+        message.textContent = error.message;
+        message.style.color = "red";
+        return;
+    }
+
     document.querySelector(".auth-container").hidden = true;
-
     document.getElementById("dashboard").hidden = false;
 
-    document.getElementById("welcomeName").textContent =
-        "Halo, " + account.name + "!";
+    const nama = data.user.user_metadata.full_name || data.user.email;
+    document.getElementById("welcomeName").textContent = "Halo, " + nama + "!";
 
-} else {
-    message.textContent = "Username atau PIN salah!";
-    message.style.color = "red";
-}
-
+    message.textContent = "";
+    document.getElementById("loginForm").reset();
 });
+
 
 document.getElementById("logoutButton").addEventListener("click", function() {
 

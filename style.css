@@ -994,20 +994,35 @@ textarea:focus {
         box-sizing: border-box;
     }
 }
-/* MEMPERBAIKI POSISI ISI FORM LOGIN DI HP */
+/* MERAPIKAN FORM LOGIN DI HP */
 @media (max-width: 600px) {
     .form-section {
         width: 100%;
-        padding: 30px 25px;
+        padding: 35px 28px;
+        display: block;
         box-sizing: border-box;
     }
 
     .form-section > div {
         width: 100%;
-        box-sizing: border-box;
     }
 
     .form-section form {
         width: 100%;
+        margin-top: 25px;
+    }
+
+    .form-section input,
+    .form-section form button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .form-section h2 {
+        font-size: 26px;
+    }
+
+    .form-section p {
+        font-size: 14px;
     }
 }

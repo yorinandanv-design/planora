@@ -886,3 +886,91 @@ textarea:focus {
         min-width: 220px;
     }
 }
+/* PERAPIAN TAMPILAN KALENDER PLANORA */
+
+.calendar-container {
+    width: 100%;
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 25px;
+    box-sizing: border-box;
+    border-radius: 22px;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.calendar-header h2 {
+    font-size: 26px;
+    text-align: center;
+    margin: 0;
+    color: #41688f;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.calendar-day {
+    min-width: 0;
+    min-height: 55px;
+    padding: 12px 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    border-radius: 13px;
+    font-size: 18px;
+}
+
+.calendar-day.has-deadline {
+    background: #ffdce2 !important;
+    border: 2px solid #e5738f !important;
+    color: #a83250 !important;
+}
+
+.calendar-day.today {
+    background: #668fbd !important;
+    color: white !important;
+}
+
+.calendar-deadline-details {
+    max-width: 850px;
+    margin: 20px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 5px 15px rgba(65, 104, 143, 0.10);
+    box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+    .calendar-container {
+        padding: 15px;
+    }
+
+    .calendar-grid {
+        gap: 6px;
+    }
+
+    .calendar-day {
+        min-height: 43px;
+        padding: 8px 2px;
+        font-size: 14px;
+    }
+
+    .calendar-header h2 {
+        font-size: 19px;
+    }
+
+    .calendar-header button {
+        padding: 8px 12px;
+    }
+}

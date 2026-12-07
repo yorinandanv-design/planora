@@ -24,18 +24,27 @@
                 <h2>Welcome Back!</h2>
                 <p>Login untuk melanjutkan aktivitas akademikmu.</p>
 
-                <form id="loginForm">
-                    <label>Username</label>
-                    <input type="text" id="loginUsername"
-                        placeholder="Masukkan username" required>
+               
+<form id="loginForm">
+    <label>Email</label>
+    <input
+        type="email"
+        id="loginEmail"
+        placeholder="Masukkan email"
+        required
+    >
 
-                    <label>PIN</label>
-                    <input type="password" id="loginPin"
-                        placeholder="Masukkan PIN 6 digit"
-                        maxlength="6" inputmode="numeric" required>
+    <label>Password</label>
+    <input
+        type="password"
+        id="loginPassword"
+        placeholder="Masukkan password"
+        required
+    >
 
-                    <button type="submit">Login</button>
-                </form>
+    <button type="submit">Login</button>
+</form>
+
 
                 <p class="switch-text">
                     Belum punya akun?
@@ -49,27 +58,45 @@
                 <h2>Create Account</h2>
                 <p>Buat akun PLANORA untuk memulai.</p>
 
-                <form id="registerForm">
-                    <label>Nama Lengkap</label>
-                    <input type="text" id="registerName"
-                        placeholder="Masukkan nama lengkap" required>
+               
+<form id="registerForm">
+    <label>Nama Lengkap</label>
+    <input
+        type="text"
+        id="registerName"
+        placeholder="Masukkan nama lengkap"
+        required
+    >
 
-                    <label>Username</label>
-                    <input type="text" id="registerUsername"
-                        placeholder="Buat username" required>
+    <label>Email</label>
+    <input
+        type="email"
+        id="registerEmail"
+        placeholder="Masukkan email"
+        required
+    >
 
-                    <label>PIN</label>
-                    <input type="password" id="registerPin"
-                        placeholder="Buat PIN 6 digit"
-                        maxlength="6" inputmode="numeric" required>
+    <label>Password</label>
+    <input
+        type="password"
+        id="registerPassword"
+        placeholder="Buat password"
+        minlength="6"
+        required
+    >
 
-                    <label>Konfirmasi PIN</label>
-                    <input type="password" id="confirmPin"
-                        placeholder="Ulangi PIN"
-                        maxlength="6" inputmode="numeric" required>
+    <label>Konfirmasi Password</label>
+    <input
+        type="password"
+        id="confirmPassword"
+        placeholder="Ulangi password"
+        minlength="6"
+        required
+    >
 
-                    <button type="submit">Create Account</button>
-                </form>
+    <button type="submit">Create Account</button>
+</form>
+ 
 
                 <p class="switch-text">
                     Sudah punya akun?

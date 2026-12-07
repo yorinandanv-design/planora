@@ -206,8 +206,8 @@ item.innerHTML = `
         schedules.length;
 }
 
-scheduleForm.addEventListener("submit", function(event) {
 
+scheduleForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
     const newSchedule = {
@@ -223,19 +223,33 @@ scheduleForm.addEventListener("submit", function(event) {
         return;
     }
 
-   if (editingScheduleIndex === -1) {
-    schedules.push(newSchedule);
-} else {
-    schedules[editingScheduleIndex] = newSchedule;
-    editingScheduleIndex = -1;
+    if (editingScheduleIndex === -1) {
+        schedules.push(newSchedule);
+    } else {
+        schedules[editingScheduleIndex] = newSchedule;
+        editingScheduleIndex = -1;
+    }
 
+    // Simpan jadwal ke LocalStorage
+    localStorage.setItem(
+        "planoraSchedules",
+        JSON.stringify(schedules)
+    );
+
+    // Perbarui daftar jadwal
+    displaySchedules();
+
+    // Kosongkan formulir
+    scheduleForm.reset();
+
+    // Kembalikan judul dan tombol
     document.querySelector(".schedule-form-card h2").textContent =
         "Tambah Jadwal Baru";
 
     document.querySelector("#scheduleForm button").textContent =
         "Simpan Jadwal";
-}
 });
+
 // FUNGSI EDIT JADWAL
 
 function editSchedule(index) {

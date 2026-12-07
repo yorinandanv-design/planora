@@ -980,3 +980,34 @@ textarea:focus {
         padding: 8px 12px;
     }
 }
+/* MEMPERBAIKI POSISI LOGIN DI HP */
+@media (max-width: 600px) {
+    .auth-container {
+        width: calc(100% - 32px);
+        max-width: 450px;
+        margin: 20px auto;
+        box-sizing: border-box;
+    }
+
+    body {
+        padding: 10px;
+        box-sizing: border-box;
+    }
+}
+/* MEMPERBAIKI POSISI ISI FORM LOGIN DI HP */
+@media (max-width: 600px) {
+    .form-section {
+        width: 100%;
+        padding: 30px 25px;
+        box-sizing: border-box;
+    }
+
+    .form-section > div {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .form-section form {
+        width: 100%;
+    }
+}

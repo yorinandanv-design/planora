@@ -956,11 +956,16 @@ textarea:focus {
         padding: 15px;
     }
 
-    .calendar-grid {
-        gap: 6px;
-    }
+   .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    width: 100%;
+    gap: 6px;
+    box-sizing: border-box;
+}
 
     .calendar-day {
+        min-width: 0;
         min-height: 43px;
         padding: 8px 2px;
         font-size: 14px;
@@ -968,6 +973,7 @@ textarea:focus {
 
     .calendar-header h2 {
         font-size: 19px;
+
     }
 
     .calendar-header button {
